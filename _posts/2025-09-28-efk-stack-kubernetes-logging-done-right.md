@@ -99,7 +99,7 @@ These are automatically routed to a dedicated `alerts_centralized` index for sec
 
 ### Step 1: Get Elasticsearch and Kibana Running
 
-The development environment uses the provided Docker Compose configuration in the repository:
+The development environment uses the Docker Compose configuration from the repository:
 
 ```yaml
 services:
@@ -116,23 +116,29 @@ services:
       - "9200:9200"
     volumes:
       - esdata:/usr/share/elasticsearch/data
+    # ... additional healthcheck and configuration
+
+  elasticsearch-setup:
+    image: curlimages/curl:8.4.0
+    # ... user setup configuration
 
   kibana:
     image: docker.elastic.co/kibana/kibana:8.13.4
     environment:
       - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
-      - ELASTICSEARCH_USERNAME=kibana_system
+      - ELASTICSEARCH_USERNAME=${ELASTICSEARCH_USERNAME:-kibana_system}
       - ELASTICSEARCH_PASSWORD=${KIBANA_PASSWORD:-changeme}
     ports:
       - "5601:5601"
-    depends_on:
-      - elasticsearch
+    # ... additional configuration
 
 volumes:
   esdata: {}
 ```
 
-To start the complete EFK development environment:
+**Complete configuration**: See the full <a href="https://github.com/ahmadarafaa/k8s-efk-stack/blob/main/docker-compose.yml" target="_blank">docker-compose.yml</a> with health checks, automatic user setup, and service dependencies.
+
+To start the development environment:
 ```bash
 # From the project root directory
 $ docker-compose up -d
