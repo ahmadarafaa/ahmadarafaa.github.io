@@ -97,9 +97,9 @@ These are automatically routed to a dedicated `alerts_centralized` index for sec
 
 ## Step-by-Step EFK Implementation Guide
 
-### Step 1: Get Elasticsearch Running
+### Step 1: Get Elasticsearch and Kibana Running
 
-The development environment begins with a straightforward Docker Compose configuration:
+The development environment uses the provided Docker Compose configuration in the repository:
 
 ```yaml
 services:
@@ -108,9 +108,34 @@ services:
     environment:
       - discovery.type=single-node
       - xpack.security.enabled=true
-      - ELASTIC_PASSWORD=changeme
+      - xpack.security.http.ssl.enabled=false
+      - xpack.security.transport.ssl.enabled=false
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD:-changeme}
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
     ports:
       - "9200:9200"
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.13.4
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - ELASTICSEARCH_USERNAME=kibana_system
+      - ELASTICSEARCH_PASSWORD=${KIBANA_PASSWORD:-changeme}
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+
+volumes:
+  esdata: {}
+```
+
+To start the complete EFK development environment:
+```bash
+# From the project root directory
+$ docker-compose up -d
 ```
 
 **Important**: This single-node configuration is suitable for development and testing. Production deployments should utilize an Elasticsearch cluster with multiple nodes for high availability, fault tolerance, and scalability.
