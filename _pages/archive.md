@@ -73,7 +73,7 @@ permalink: /archive/
 
 .archive-year {
     margin-bottom: 3rem;
-    border: 1px solid var(--border-color, #e2e8f0);
+    border: 1px solid var(--border);
     border-radius: 8px;
     overflow: hidden;
 }
@@ -116,7 +116,7 @@ details[open] .year-heading::before {
 
 .archive-month {
     margin: 1rem 1.5rem 2rem 1.5rem;
-    border: 1px solid var(--border-light, #f1f5f9);
+    border: 1px solid var(--border);
     border-radius: 6px;
     overflow: hidden;
 }
@@ -276,11 +276,11 @@ body.theme-dark .archive-post {
 }
 
 body.theme-dark .archive-year {
-    border-color: var(--border-dark, #4a5568);
+    border-color: var(--border);
 }
 
 body.theme-dark .archive-month {
-    border-color: var(--border-dark, #4a5568);
+    border-color: var(--border);
 }
 
 body.theme-dark .year-heading {

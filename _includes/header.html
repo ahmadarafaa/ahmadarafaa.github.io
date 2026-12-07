@@ -4,7 +4,20 @@
             <div class="terminal-prompt">
                 <span class="prompt-user">root@infra</span>
                 <span class="prompt-separator">:</span>
-                <span class="prompt-path">~/tasks</span>
+                {%- comment -%} The path follows the page, as if you had cd'd into it {%- endcomment -%}
+                {%- if page.collection == "posts" -%}
+                    {%- assign prompt_path = "~/posts/" | append: page.slug -%}
+                {%- elsif page.url == "/" or page.url == "/index.html" -%}
+                    {%- assign prompt_path = "~" -%}
+                {%- else -%}
+                    {%- assign prompt_path = page.url | remove: ".html" | prepend: "~" -%}
+                    {%- assign last = prompt_path | slice: -1, 1 -%}
+                    {%- if last == "/" -%}
+                        {%- assign len = prompt_path | size | minus: 1 -%}
+                        {%- assign prompt_path = prompt_path | slice: 0, len -%}
+                    {%- endif -%}
+                {%- endif %}
+                <span class="prompt-path" title="{{ prompt_path }}">{{ prompt_path }}</span>
                 <span class="prompt-symbol">#</span>
                 <span class="prompt-cursor">_</span>
             </div>

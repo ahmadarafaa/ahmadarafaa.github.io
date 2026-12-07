@@ -62,15 +62,15 @@ X-Error-Blame: Probably DNS
 .error-code {
     font-size: 6rem;
     font-weight: bold;
-    color: #e53e3e;
+    color: var(--accent);
     margin-bottom: 1rem;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
 }
 
 .error-title {
     font-size: 2.5rem;
     margin-bottom: 2rem;
-    color: #2d3748;
+    color: var(--text-primary);
 }
 
 .error-message {
@@ -124,8 +124,8 @@ X-Error-Blame: Probably DNS
 }
 
 .error-code-block {
-    background: #2d3748;
-    color: #edf2f7;
+    background: var(--code-bg);
+    color: var(--code-text);
     padding: 1.5rem;
     border-radius: 8px;
     margin: 2rem 0;
@@ -142,19 +142,5 @@ X-Error-Blame: Probably DNS
     text-align: center;
     margin-top: 2rem;
     font-style: italic;
-}
-
-/* Dark mode support */
-body.theme-dark .error-title {
-    color: #edf2f7;
-}
-
-body.theme-dark .error-suggestions {
-    background: #4a5568;
-    color: #edf2f7;
-}
-
-body.theme-dark .error-suggestions h3 {
-    color: #edf2f7;
 }
 </style>

@@ -19,8 +19,8 @@ social:
   linkedin: "https://www.linkedin.com/in/ahmed-arafa-808467127/"
 
 # Theme settings
-theme_color: "#2d3748"
-accent_color: "#4299e1"
+theme_color: "#f2f4f6"
+accent_color: "#2b4c7e"
 footer_tagline: "Deploying thoughts • 99.9% uptime guaranteed*"
 footer_disclaimer: "*Uptime not actually guaranteed 😅"
 
