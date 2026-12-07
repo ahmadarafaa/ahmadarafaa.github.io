@@ -7,6 +7,8 @@ tags: [ssh, security, bash, encryption, vault, credentials]
 excerpt: "I got tired of typing SSH passwords 50 times a day, so I built a tool that actually makes terminal SSH management enjoyable."
 ---
 
+> **Update (December 2026):** SSH Vault Manager 3.0 is out, with security fixes, Google Drive sync and a one-command install. A few things in this post are out of date or were never quite right. Read [SSH Vault Manager 3.0: What I Found When I Reviewed My Own Code](/2026/12/07/ssh-vault-manager-3-0/) for the current version.
+
 Let me paint you a picture: It's 2 AM, you're troubleshooting a production issue, and you need to SSH into five different servers. Each time, you're typing:
 
 ```bash
